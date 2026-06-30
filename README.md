@@ -1,17 +1,26 @@
-# miuniversidad
 
-A new Flutter project.
+# MiUniversidad
 
-## Getting Started
+## MVP
 
-This project is a starting point for a Flutter application.
+- [ ] Login
+- [ ] Registro
+- [ ] Elegir universidad
+- [ ] Elegir facultad
+- [ ] Elegir carrera
+- [ ] Pantalla principal
+- [ ] Horarios
+- [ ] Calendario
+- [ ] Materias
+- [ ] Biblioteca
+- [ ] Comunidad
+- [ ] Profesor IA
 
-A few resources to get you started if this is your first Flutter project:
+## Futuro
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- [ ] Marketplace
+- [ ] Chat entre estudiantes
+- [ ] Profesores verificados
+- [ ] Sistema de reputación
+- [ ] Becas
+- [ ] Bolsa de trabajo

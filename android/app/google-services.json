@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "865130224583",
+    "project_id": "miuniversidad-e43c3",
+    "storage_bucket": "miuniversidad-e43c3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:865130224583:android:d965a7f4e42f674f5397e2",
+        "android_client_info": {
+          "package_name": "com.example.miuniversidad"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxDP9opF9ehPiw1EIpNUEISyB5p3i4hyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
