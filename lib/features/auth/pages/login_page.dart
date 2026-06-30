@@ -1,9 +1,27 @@
 import 'package:flutter/material.dart';
+import 'register_page.dart';
+import '../services/auth_service.dart';
+import '../../home/home_page.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+
+  @override
+  final emailController = TextEditingController();
+final passwordController = TextEditingController();
+final authService = AuthService();
+@override
+void dispose() {
+  emailController.dispose();
+  passwordController.dispose();
+  super.dispose();
+}
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blue.shade50,
@@ -44,6 +62,7 @@ class LoginPage extends StatelessWidget {
                   const SizedBox(height: 40),
 
                   TextField(
+  controller: emailController,
                     decoration: InputDecoration(
                       labelText: "Correo electrónico",
                       prefixIcon: Icon(Icons.email),
@@ -54,7 +73,8 @@ class LoginPage extends StatelessWidget {
                   const SizedBox(height: 20),
 
                   TextField(
-                    obscureText: true,
+  controller: passwordController,
+  obscureText: true,
                     decoration: InputDecoration(
                       labelText: "Contraseña",
                       prefixIcon: Icon(Icons.lock),
@@ -67,7 +87,33 @@ class LoginPage extends StatelessWidget {
                   SizedBox(
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () async {
+
+  final error = await authService.login(
+    email: emailController.text.trim(),
+    password: passwordController.text.trim(),
+  );
+
+  if (!mounted) return;
+
+  if (error == null) {
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const HomePage(),
+      ),
+    );
+
+  } else {
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error)),
+    );
+
+  }
+
+},
                       child: const Text(
                         "Iniciar sesión",
                         style: TextStyle(fontSize: 18),
@@ -78,9 +124,16 @@ class LoginPage extends StatelessWidget {
                   const SizedBox(height: 15),
 
                   TextButton(
-                    onPressed: () {},
-                    child: const Text("Crear una cuenta"),
-                  ),
+  onPressed: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const RegisterPage(),
+      ),
+    );
+  },
+  child: const Text("Crear una cuenta"),
+),
                 ],
               ),
             ),
