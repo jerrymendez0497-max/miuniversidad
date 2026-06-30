@@ -38,4 +38,16 @@ class AuthService {
       return e.toString();
     }
   }
+  Future<String?> resetPassword({
+  required String email,
+}) async {
+  try {
+    await _auth.sendPasswordResetEmail(email: email);
+    return null;
+  } on FirebaseAuthException catch (e) {
+    return e.message;
+  } catch (e) {
+    return e.toString();
+  }
+}
 }

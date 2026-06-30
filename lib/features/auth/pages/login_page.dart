@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'register_page.dart';
 import '../services/auth_service.dart';
 import '../../home/home_page.dart';
+import '../../home/main_navigation.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -99,11 +100,11 @@ void dispose() {
   if (error == null) {
 
     Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const HomePage(),
-      ),
-    );
+  context,
+  MaterialPageRoute(
+    builder: (_) => const MainNavigation(),
+  ),
+);
 
   } else {
 
@@ -122,6 +123,39 @@ void dispose() {
                   ),
 
                   const SizedBox(height: 15),
+                  TextButton(
+  onPressed: () async {
+    if (emailController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Ingresa tu correo primero"),
+        ),
+      );
+      return;
+    }
+
+    final error = await authService.resetPassword(
+      email: emailController.text.trim(),
+    );
+
+    if (!mounted) return;
+
+    if (error == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "Te enviamos un correo para restablecer tu contraseña",
+          ),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error)),
+      );
+    }
+  },
+  child: const Text("¿Olvidaste tu contraseña?"),
+),
 
                   TextButton(
   onPressed: () {
